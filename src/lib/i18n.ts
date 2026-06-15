@@ -181,7 +181,7 @@ export type TKey = keyof typeof t;
 export function tx(key: TKey, vars: Record<string, string | number> = {}) {
   let s: string = t[key];
   for (const [k, v] of Object.entries(vars)) {
-    s = s.replaceAll(`{${k}}`, String(v));
+  s = s.split(`{${k}}`).join(String(v));
   }
   return s;
 }
