@@ -1,0 +1,158 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-sans: "DM Mono", ui-monospace, monospace;
+}
+
+:root {
+  /* ── Palette blue-night ─────────────────────────── */
+  --bg:         #080C14;          /* fond principal — bleu nuit profond */
+  --surface:    #0D1220;          /* cartes / panneaux */
+  --surface-2:  #111827;          /* surface surélevée */
+  --night:      #050810;          /* sections les plus sombres */
+  --night-2:    #0A0F1C;
+
+  --ink:        #E8EDF5;          /* texte principal — blanc bleuté */
+  --ink-muted:  #7B8BA8;          /* texte secondaire */
+  --ink-faint:  #3D4E6B;          /* texte discret */
+
+  --accent:     #3B82F6;          /* bleu électrique — CTA / highlights */
+  --accent-2:   #1D4ED8;          /* bleu profond — hover */
+  --accent-glow: rgba(59,130,246,0.15);  /* halo bleu */
+
+  --line:       rgba(59,130,246,0.12);   /* bordures — bleuté subtil */
+  --line-bright: rgba(59,130,246,0.25);  /* bordures actives */
+  --line-dark:  rgba(255,255,255,0.05);
+
+  --radius: 0.5rem;
+
+  /* shadcn tokens */
+  --background:         #080C14;
+  --foreground:         #E8EDF5;
+  --card:               #0D1220;
+  --card-foreground:    #E8EDF5;
+  --popover:            #0D1220;
+  --popover-foreground: #E8EDF5;
+  --primary:            #3B82F6;
+  --primary-foreground: #080C14;
+  --secondary:          #111827;
+  --secondary-foreground: #E8EDF5;
+  --muted:              #111827;
+  --muted-foreground:   #7B8BA8;
+  --accent-bg:          #111827;
+  --accent-foreground:  #E8EDF5;
+  --destructive:        oklch(0.577 0.245 27);
+  --border:             rgba(59,130,246,0.12);
+  --input:              #111827;
+  --ring:               #3B82F6;
+}
+
+@layer base {
+  * { border-color: var(--color-border); box-sizing: border-box; }
+
+  html { font-size: 16px; }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: "DM Mono", ui-monospace, monospace;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: -0.01em;
+  }
+
+  .font-serif {
+    font-family: "Instrument Serif", ui-serif, Georgia, serif;
+    font-weight: 400;
+    letter-spacing: -0.025em;
+  }
+
+  .mono-label {
+    font-family: "DM Mono", monospace;
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+}
+
+/* ─── Hover underline — trait bleu glissant ─────── */
+.hover-underline {
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-size: 0% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size 400ms cubic-bezier(0.16,1,0.3,1);
+}
+.hover-underline:hover { background-size: 100% 1px; }
+
+/* ─── Fade-in à l'entrée de page ─────────────────── */
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.page-enter {
+  animation: page-in 0.5s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+/* ─── Card image zoom ────────────────────────────── */
+.card-img { transition: transform 800ms cubic-bezier(0.16,1,0.3,1); }
+.card-img-wrap:hover .card-img { transform: scale(1.06); }
+
+/* ─── Glow accent ────────────────────────────────── */
+.accent-glow {
+  box-shadow: 0 0 0 1px var(--line-bright), 0 0 24px var(--accent-glow);
+}
+
+/* ─── Gradient noise overlay ─────────────────────── */
+.noise-overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px;
+  opacity: 0.025;
+  pointer-events: none;
+}
+
+/* ─── shadcn overrides dark ──────────────────────── */
+input, textarea, select {
+  background-color: var(--surface-2) !important;
+  border-color: var(--line) !important;
+  color: var(--ink) !important;
+}
+input::placeholder, textarea::placeholder {
+  color: var(--ink-faint) !important;
+}
+input:focus, textarea:focus {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 2px var(--accent-glow) !important;
+  outline: none !important;
+}
