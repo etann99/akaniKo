@@ -42,7 +42,7 @@ export const t = {
   agencies_contact: "Hifandray",
 
   pro_kicker: "Habaka arak'asa",
-  pro_h1: "Asongadino koa ny fananana tianao atolotra.",
+  pro_h1: "Asongadino koa ny fananana tianao hatolotra.",
   pro_subtitle:
     "Tolotra natokana ho an'ireo mpiandraikitra varo-tany sy trano matihanina eto Madagasikara.",
   pro_features_title: "Ny tombony azonao",
